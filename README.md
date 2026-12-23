@@ -15,7 +15,7 @@ Bezpłatne quizy na żywo dla klasy, z kapibarami. Prowadzący pokazuje grę na 
 - **Gra bez telefonów** w trybach całej klasy: uczniowie podnoszą kartki A–F, które można wydrukować.
 - Polski i angielski, wysoki kontrast, łatwiejszy krój pisma, obsługa klawiaturą.
 
-- **Apel całej szkoły**: każda klasa ma własny pokój, a pokoje klas łączą się z pokojem głównym. Klasa kontra klasa, rocznik kontra rocznik albo szkolny boss. Klasa bez telefonów też może grać.
+- **Apel całej szkoły**: każda klasa ma własny pokój, a pokoje klas łączą się z pokojem głównym. Klasa kontra klasa, rocznik kontra rocznik, szkolny boss albo turniej klas (losowane pary, kolejne rundy i finał). Klasa bez telefonów też może grać.
 
 ## Limity
 
@@ -70,6 +70,7 @@ node tools/test.js                        silnik, pytania, import
 node tools/przegladarka.js gra            pełna gra z dwoma telefonami w Chrome (także: powrot, edytor)
 node tools/tryby-przegladarka.js 0 3      tryby z Kapibotami, część 0 z 3
 node tools/apel-przegladarka.js           ekrany apelu: pokój główny, dwie klasy, telefony
+FIREFOX=ścieżka node tools/przegladarka.js gra   te same testy w Firefoksie
 node tools/apel-test.js 35 29 5           obciążenie apelu: klasy, uczniowie w klasie, pytania
 node tools/druk-przegladarka.js           wideo w tle i wydruki
 ```

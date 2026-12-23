@@ -19,7 +19,7 @@
   <dialog id="dlg" class="dlg"></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
-  <script>if (/[#&]kr=/.test(location.hash)) location.replace('gracz/' + location.search + location.hash);</script>
+  <script>if (/[#&]kr=/.test(location.hash) && !/[?&]klasa=1/.test(location.search)) location.replace('gracz/' + location.search + location.hash);</script>
   <script src="js/gra.js"></script>
   <script src="js/kapi.js"></script>
   <script src="js/ui.js"></script>
@@ -34,6 +34,9 @@
   <script src="js/magazyn.js"></script>
   <script src="js/kapi-room.js"></script>
   <script src="js/sesja.js"></script>
+  <script src="js/apel.js"></script>
+  <script src="js/apel-scena.js"></script>
+  <script src="js/apel-gra.js"></script>
   <script src="js/edytor.js"></script>
   <script src="js/app.js"></script>
   <script>KQ.app.start();</script>

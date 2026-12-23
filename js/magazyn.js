@@ -1,7 +1,7 @@
 /* Pamięć urządzenia prowadzącego: quizy, zapis gry po każdym pytaniu i raporty w IndexedDB, ustawienia w localStorage. Nic nie wychodzi na zewnątrz. */
 (() => {
   const KQ = globalThis.KQ = globalThis.KQ || {}, KV = globalThis.KV, M = KQ.mag = {}, P = KQ.pyt, SET = 'kapiquiz.ust'; let db = null; const mem = { quiz: new Map(), gra: new Map(), raport: new Map(), plik: new Map() };
-  M.DEF = { lang: '', theme: 'night', contrast: 0, motion: '', scale: 100, sound: true, vol: .5, dys: 0, mode: 'sprint', mod: {}, teams: 3, keep: 30, names: {}, block: '', bg: 'promienie' };
+  M.DEF = { lang: '', theme: 'night', contrast: 0, motion: '', scale: 100, sound: true, vol: .5, dys: 0, mode: 'sprint', mod: {}, teams: 3, keep: 30, names: {}, block: '', bg: 'promienie', broker: '', klasa: '' };
   M.set = { ...M.DEF }; try { const x = JSON.parse(localStorage.getItem(SET) || '{}'); for (const k in M.DEF) if (x && typeof x[k] === typeof M.DEF[k]) M.set[k] = x[k]; } catch (e) { /* pierwszy raz albo pamięć wyłączona */ }
   M.save = () => { try { localStorage.setItem(SET, JSON.stringify(M.set)); } catch (e) { /* tryb prywatny */ } };
   M.open = () => new Promise(res => { let r; try { r = indexedDB.open('kapiquiz', 1); } catch (e) { return res(false); } r.onupgradeneeded = () => { for (const s of ['quiz', 'gra', 'raport', 'plik']) r.result.createObjectStore(s, { keyPath: 'id' }); }; r.onsuccess = () => { db = r.result; res(true); }; r.onerror = () => res(false); r.onblocked = () => res(false); });

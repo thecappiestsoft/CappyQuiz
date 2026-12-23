@@ -107,3 +107,4 @@ body.projector{display:block;height:100vh;height:100dvh;min-height:0;overflow:hi
 .bestw .blk{text-align:center;justify-items:center}
 .bestw .podium .stp{flex-basis:20em}.bestw .blk{height:auto;min-height:7em}.bestw .s2 .blk{min-height:5.4em}.bestw .s3 .blk{min-height:4.6em}
 .atop .nm{display:flex;min-width:0}.atop .nn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atop .nm em{flex:none;white-space:pre}
+.aqz .row{display:flex;flex-wrap:wrap;gap:.6rem}.ah2{color:var(--on);margin:.4rem 0 .6rem}

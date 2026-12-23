@@ -1,0 +1,24 @@
+/* Pamięć urządzenia prowadzącego: quizy, zapis gry po każdym pytaniu i raporty w IndexedDB, ustawienia w localStorage. Nic nie wychodzi na zewnątrz. */
+(() => {
+  const KQ = globalThis.KQ = globalThis.KQ || {}, KV = globalThis.KV, M = KQ.mag = {}, P = KQ.pyt, SET = 'kapiquiz.ust'; let db = null; const mem = { quiz: new Map(), gra: new Map(), raport: new Map(), plik: new Map() };
+  M.DEF = { lang: '', theme: 'night', contrast: 0, motion: '', scale: 100, sound: true, vol: .5, dys: 0, mode: 'sprint', mod: {}, teams: 3, keep: 30, names: {}, block: '', bg: 'promienie' };
+  M.set = { ...M.DEF }; try { const x = JSON.parse(localStorage.getItem(SET) || '{}'); for (const k in M.DEF) if (x && typeof x[k] === typeof M.DEF[k]) M.set[k] = x[k]; } catch (e) { /* pierwszy raz albo pamięć wyłączona */ }
+  M.save = () => { try { localStorage.setItem(SET, JSON.stringify(M.set)); } catch (e) { /* tryb prywatny */ } };
+  M.open = () => new Promise(res => { let r; try { r = indexedDB.open('kapiquiz', 1); } catch (e) { return res(false); } r.onupgradeneeded = () => { for (const s of ['quiz', 'gra', 'raport', 'plik']) r.result.createObjectStore(s, { keyPath: 'id' }); }; r.onsuccess = () => { db = r.result; res(true); }; r.onerror = () => res(false); r.onblocked = () => res(false); });
+  const tx = (s, w, f) => new Promise((a, b) => { const t = db.transaction(s, w ? 'readwrite' : 'readonly'), r = f(t.objectStore(s)); t.oncomplete = () => a(r && r.result); t.onerror = t.onabort = () => b(t.error || new Error('db')); });
+  M.persistent = () => !!db;
+  M.all = async s => { if (db) try { return await tx(s, 0, o => o.getAll()); } catch (e) { /* niżej kopia w pamięci */ } return [...mem[s].values()]; };
+  M.get = async (s, id) => { if (db) try { return await tx(s, 0, o => o.get(id)) || null; } catch (e) { /* jw. */ } return mem[s].get(id) || null; };
+  M.put = async (s, v) => { mem[s].set(v.id, v); if (db) await tx(s, 1, o => o.put(v)); return v; }; M.del = async (s, id) => { mem[s].delete(id); if (db) await tx(s, 1, o => o.delete(id)); };
+  M.clean = async () => { const l = await M.all('raport'), d = M.set.keep; if (d) for (const r of l) if (Date.now() - r.at > d * 864e5) await M.del('raport', r.id); };
+  /* opcjonalny plik na dysku, nadpisywany po każdym pytaniu (Chrome, Edge) */
+  M.fileOk = () => typeof showSaveFilePicker === 'function'; M.file = null; M.pick = async name => { M.file = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'KapiQuiz', accept: { 'application/json': ['.json'] } }] }); return M.file; }; M.toFile = async t => { if (!M.file) return; const w = await M.file.createWritable(); await w.write(t); await w.close(); };
+  /* szyfrowana kopia raportu: PBKDF2 + AES-GCM */
+  const b64 = b => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s); }, un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), key = async (pw, salt) => crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  M.enc = async (o, pw) => { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); return JSON.stringify({ kind: 'KapiQuizSafe', v: 1, salt: b64(salt), iv: b64(iv), data: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(pw, salt), new TextEncoder().encode(JSON.stringify(o)))) }); };
+  M.dec = async (o, pw) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(o.iv) }, await key(pw, un(o.salt)), un(o.data))));
+  /* obraz → mniejszy WebP; dla telefonów osobno jeszcze mniejszy */
+  M.shrink = (src, max = 1280, q = .82) => new Promise((a, b) => { const i = new Image(); i.onload = () => { const k = Math.min(1, max / Math.max(i.naturalWidth || 800, i.naturalHeight || 600)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round((i.naturalWidth || 800) * k)); c.height = Math.max(1, Math.round((i.naturalHeight || 600) * k)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); let u = c.toDataURL('image/webp', q); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', q); a(u); }; i.onerror = () => b(new Error('obraz')); i.src = src; });
+  M.phone = {}; M.forPhone = async (id, src) => { if (M.phone[id]) return M.phone[id]; let u = ''; for (const [m, q] of [[720, .7], [560, .55], [420, .45], [320, .35]]) { u = await M.shrink(src, m, q); if (u.length < 56000) break; } return M.phone[id] = u.length < 60000 ? u : ''; };
+  M.read = f => new Promise((a, b) => { const r = new FileReader(); r.onload = () => a(r.result); r.onerror = b; r.readAsDataURL(f); });
+})();

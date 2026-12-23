@@ -1,0 +1,72 @@
+# KapiQuiz
+
+Bezpłatne quizy na żywo dla klasy, z kapibarami. Prowadzący pokazuje grę na rzutniku, a uczniowie odpowiadają na telefonach. Bez kont, bez reklam i bez śledzenia.
+
+**Gra:** https://app.cappysoft.pl/KapiQuiz/ · **Dla graczy:** https://app.cappysoft.pl/KapiQuiz/gracz/
+
+## Co jest w środku
+
+- **22 tryby gry**: dla pojedynczych osób, dla drużyn i dla całej klasy razem. Każdy ma w aplikacji krótki opis.
+- **15 rodzajów pytań**: jedna lub kilka odpowiedzi, prawda czy fałsz, kolejność, pary, koszyki, liczba, oś, krótka odpowiedź, luki, wzór, miejsce na obrazku, ankieta, ranking i chmura słów.
+- **Edytor** z obrazkami, dźwiękiem, wideo, kodem i wzorami oraz podglądem telefonu, rzutnika i wyniku.
+- **Ruchome tła na rzutniku**: osiem gotowych oraz własny obraz, GIF albo krótkie wideo. Ruch można wyłączyć.
+- **Reakcje kapibar** wysyłane z telefonów. Prowadzący może je wyciszyć jednym kliknięciem.
+- **Raport** z najtrudniejszymi pytaniami, częstymi błędami i tabelą. Eksport do CSV, JSON i PDF, powtórka z trudnych pytań.
+- **Gra bez telefonów** w trybach całej klasy: uczniowie podnoszą kartki A–F, które można wydrukować.
+- Polski i angielski, wysoki kontrast, łatwiejszy krój pisma, obsługa klawiaturą.
+
+## Jak zacząć
+
+1. Wybierz przykładowy quiz albo ułóż własny.
+2. Kliknij **Graj** i wybierz tryb.
+3. Pokaż kod na rzutniku. Uczniowie skanują go telefonem.
+4. Prowadź przyciskiem **Dalej** albo spacją.
+
+Żeby na laptopie widzieć notatki i listę graczy, kliknij w czasie gry **Rzutnik** i przeciągnij nowe okno na drugi ekran.
+
+## Format tekstowy pytań
+
+```
+= Przyroda
+? [1] Które zwierzę jest największym gryzoniem?
++ kapibara
+- bóbr
+> Kapibara waży nawet 60 kg.
+?P Kapibary dobrze pływają.
+?N Ile to 6 razy 7?
++ 42
+?K Ułóż od najmniejszej
+1. 3
+2. 7
+3. 12
+```
+
+`+` to dobra odpowiedź, `-` błędna, `>` wyjaśnienie, `=` kategoria. Po znaku `¦` można dodać wersję angielską. Pełny opis z wszystkimi rodzajami pytań jest w zakładce **Pomoc**. Wczytasz też pliki CSV i pytania z KapiVerSus.
+
+## Prywatność
+
+Quizy, wyniki i raporty zostają w przeglądarce prowadzącego. Uczniowie nie zakładają kont i dostają losowe pseudonimy. W czasie gry odpowiedzi płyną zaszyfrowane przez publiczne serwery pośredniczące, które nie znają klucza. Do gry na telefonach potrzebny jest internet. Biblioteka, edytor i gra bez telefonów działają też bez niego.
+
+## Dla programistów
+
+Czysty HTML, CSS i JavaScript, bez zależności i budowania. Otwórz `index.html`.
+
+```
+node tools/test.js                        silnik, pytania, import
+node tools/przegladarka.js gra            pełna gra z dwoma telefonami w Chrome (także: powrot, edytor)
+node tools/tryby-przegladarka.js 0 3      tryby z Kapibotami, część 0 z 3
+```
+
+---
+
+## English
+
+Free live quizzes for the whole class, with capybaras. The host shows the game on a projector and students answer on their phones. No accounts, no ads, no tracking.
+
+22 game modes, 15 question types, an editor with previews, animated backgrounds (or your own), capybara reactions, reports with CSV and PDF export, and a no-phones mode with printable cards. Switch the language with the **EN** button. The text format for questions is explained under **Help**.
+
+Quizzes and results stay in the host's browser. During a game, answers travel encrypted through public relay servers that do not know the key.
+
+## Licencja / License
+
+[MIT](LICENSE). © 2026 [CappySoft.pl](https://cappysoft.pl/)

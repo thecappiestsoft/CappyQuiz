@@ -100,3 +100,9 @@ body.projector{display:block;height:100vh;height:100dvh;min-height:0;overflow:hi
 .mstate .dragonb{width:min(46%,430px)}.swims:has(>:nth-child(9)){font-size:.8em}.swims:has(>:nth-child(19)){font-size:.64em;gap:.35em}.swims:has(>:nth-child(33)){font-size:.5em;gap:.25em}@media(max-width:760px){.mstate .dragonb{width:min(80%,260px)}.swims:has(>:nth-child(9)){font-size:.85em}}
 .gscene .sbody{overflow-x:hidden}.crowd{padding:0 1.2em}
 .intro .mstate .wide{width:min(100%,34em)}
+/* pięć gier apelu: trzy i dwie w rzędzie */
+@media(min-width:1181px){.agrid{grid-template-columns:repeat(6,minmax(0,1fr))}.agrid>*{grid-column:span 2}.agrid>:nth-child(4){grid-column:2/span 2}}
+.qvag{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.qvac{display:flex;gap:1rem;align-items:center;border:2.5px solid var(--ink);border-radius:18px;padding:.7rem 1rem;background:#fff;color:var(--ink)}.qvac:first-child{background:#ffe7c2}.qvac:last-child{background:#d8f5ef}.qvac>.svg{flex:0 0 130px;height:96px}.qvac>.svg svg{width:100%;height:100%}.qvac h3{margin:0}.qvac ul{margin:.3rem 0 0;padding-left:1.1rem}.qva>p{margin:.7rem 0 0}@media(max-width:820px){.qvag{grid-template-columns:minmax(0,1fr)}.qvac>.svg{flex-basis:92px}}
+.bestw .ranking{font-size:1.12em}.bestw .podium .stp{flex-basis:14em}.bestw>h2{color:#ffe14d!important;font-size:2em!important}
+.bestw .blk{text-align:center;justify-items:center}
+.bestw .podium .stp{flex-basis:20em}.bestw .blk{height:auto;min-height:7em}.bestw .s2 .blk{min-height:5.4em}.bestw .s3 .blk{min-height:4.6em}

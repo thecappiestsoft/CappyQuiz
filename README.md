@@ -15,7 +15,7 @@ Bezpłatne quizy na żywo dla klasy, z kapibarami. Prowadzący pokazuje grę na 
 - **Gra bez telefonów** w trybach całej klasy: uczniowie podnoszą kartki A–F, które można wydrukować.
 - Polski i angielski, wysoki kontrast, łatwiejszy krój pisma, obsługa klawiaturą.
 
-- **Apel całej szkoły**: każda klasa ma własny pokój, a pokoje klas łączą się z pokojem głównym. Klasa kontra klasa, rocznik kontra rocznik, szkolny boss albo turniej klas (losowane pary, kolejne rundy i finał). Klasa bez telefonów też może grać.
+- **Apel całej szkoły**: każda klasa ma własny pokój, a pokoje klas łączą się z pokojem głównym. Klasa kontra klasa, rocznik kontra rocznik, szkolny boss, turniej klas (losowane pary, kolejne rundy i finał) albo The best of the best (sprint wszystkich uczniów szkoły z podium na końcu). Klasa bez telefonów też może grać.
 
 ## Limity
 

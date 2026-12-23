@@ -35,5 +35,7 @@
   SC.cup = () => U.svg(`<svg viewBox="-18 -6 116 112">${cup}</svg>`, 'cup');
   /* drabinka: cztery klasy, pary i puchar w środku */
   A.turniej = () => { const n = (x, y, t, c, h0, f, m) => `<g ${st}><path d="M${x} ${y}h92v52H${x}z" fill="#fff"/></g>${hd(x + (f ? 90 : 2), y + 9, .36, c, h0, m, f)}${T(x + (f ? 26 : 66), y + 35, 24, t, I)}`; return U.svg(`<svg viewBox="0 6 400 172"><g ${st} fill="none"><path d="M98 44h34v92H98M132 90h26M302 44h-34v92h34M268 90h-26"/></g>${n(6, 18, '5a', 1, 'none', 0, 'ok')}${n(6, 110, '7c', 7, 'bow', 0, 'bad')}${n(302, 18, '6b', 2, 'cap', 1, 'ok')}${n(302, 110, '8a', 4, 'none', 1, 'bad')}${at(160, 40, 1, cup)}<path d="M200 10l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd34d" ${st}/></svg>`); };
+  /* podium: trzy kapibary z różnych klas */
+  A.best = () => { const b = (x, y, w, c, n) => `<g ${st}><path d="M${x} ${y}h${w}V178H${x}z" fill="${c}"/></g>${T(x + w / 2, y + 33, 28, n, I)}`, k = (x, y, s, c, h0, m) => at(x, y, s, K.g.body({ c, h: h0 }, m)), star = (x, y) => `<path d="M${x} ${y}l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd34d" ${st}/>`; return U.svg(`<svg viewBox="0 -24 400 206">${b(30, 124, 112, '#e3ecf7', '5a')}${b(258, 136, 112, '#ffc99a', '7c')}${b(142, 98, 116, '#ffe14d', '8b')}${k(42, 41, .5, 2, 'cap', 'win')}${k(148, -2, .6, 0, 'crown', 'win')}${k(272, 53, .5, 7, 'bow', 'win')}${star(60, 2)}${star(338, 8)}</svg>`); };
   A.boss = () => SC.dragon(1); SC.apelArt = A;
 })();

@@ -109,12 +109,10 @@ body.projector{display:block;height:100vh;height:100dvh;min-height:0;overflow:hi
 .atop .nm{display:flex;min-width:0}.atop .nn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atop .nm em{flex:none;white-space:pre}
 .aqz .row{display:flex;flex-wrap:wrap;gap:.6rem}.ah2{color:var(--on);margin:.4rem 0 .6rem}
 /* „Quiz czy apel?”: ruszają się tylko rysunki; odpowiedzi wyskakują po kolei, klasy podskakują falą, puchar się kołysze */
-.qva{overflow:hidden}.qvac>.infa{flex:0 0 205px;height:168px}.infa svg{overflow:visible}.infa g{transform-box:fill-box}
-.ia{transform-origin:50% 100%;animation:odp 4.8s ease-in-out infinite;animation-delay:calc(.7s + var(--i)*.28s)}.ik{transform-origin:50% 100%;animation:radosc 2.4s ease-in-out infinite}.ih{animation:fala 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}.ic{transform-origin:50% 100%;animation:puchar 3.6s ease-in-out infinite}
-.qvac:hover .ik{animation-duration:.9s}.qvac:hover .ih{animation-duration:.8s}
-@keyframes odp{0%,22%,100%{transform:none}5%{transform:translateY(-9px) scale(1.12) rotate(-6deg)}11%{transform:translateY(0) scale(1.05,.92)}16%{transform:translateY(-3px)}}
-@keyframes radosc{0%,60%,100%{transform:none}10%{transform:scale(1.05,.94)}25%{transform:translateY(-11px) rotate(-3deg)}40%{transform:scale(1.04,.95)}50%{transform:translateY(-3px)}}
-@keyframes fala{0%,50%,100%{transform:none}8%{transform:scaleY(.95)}25%{transform:translateY(-12px)}42%{transform:scaleY(.96)}}
-@keyframes puchar{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.06)}}
+.qva{overflow:hidden}.qvac>.infa{flex:0 0 205px;height:168px}.infa svg{overflow:visible}.ia,.ik,.ih,.ic{transform-box:fill-box;transform-origin:50% 100%}
+.ia{transform-origin:50% 100%;animation:qodp 4.8s ease-in-out infinite;animation-delay:calc(.7s + var(--i)*.28s)}.ik{transform-origin:50% 100%;animation:qskok 1.1s ease-in-out infinite alternate}.ih{animation:qskok .9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.6s)}.ic{transform-origin:50% 100%;animation:qpuchar 1.8s ease-in-out infinite alternate}
+@keyframes qodp{0%,22%,100%{transform:none}5%{transform:translateY(-9px) scale(1.12) rotate(-6deg)}11%{transform:translateY(0) scale(1.05,.92)}16%{transform:translateY(-3px)}}
+@keyframes qskok{0%{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes qpuchar{0%{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 [data-motion=off] .qva *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){:root:not([data-motion=on]) .qva *{animation:none!important;transition:none!important}}
 @media(max-width:480px){.qvac{flex-direction:column;align-items:center}.qvac>.infa{flex:none;width:220px;height:180px}.qvac>div{width:100%}}

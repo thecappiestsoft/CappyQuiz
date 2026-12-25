@@ -1,5 +1,7 @@
 # CappyQuiz
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyQuiz na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappyquiz/)
+
 Bezpłatne quizy na żywo dla klasy, z kapibarami. Prowadzący pokazuje grę na rzutniku, a uczniowie odpowiadają na telefonach. Bez kont, bez reklam i bez śledzenia.
 
 **Gra:** https://app.cappysoft.pl/CappyQuiz/ · **Dla graczy:** https://app.cappysoft.pl/CappyQuiz/gracz/

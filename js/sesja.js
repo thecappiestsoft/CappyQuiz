@@ -1,7 +1,7 @@
-/* Sesja gry u prowadzącego: trzyma S, zegar odporny na kartę w tle, Kapiboty, zapis po każdym pytaniu, drugie okno rzutnika i pokój z telefonami (KapiRoom).
+/* Sesja gry u prowadzącego: trzyma S, zegar odporny na kartę w tle, Kapiboty, zapis po każdym pytaniu, drugie okno rzutnika i pokój z telefonami (CappyRoom).
    Telefony dostają tylko widok publiczny i własne dane; pełny stan z kluczem zostaje w tej karcie. */
 (() => {
-  const KQ = globalThis.KQ, KV = globalThis.KV, KR = globalThis.KapiRoom, E = KQ.silnik, P = KQ.pyt, T = KQ.tryby, U = KV.ui, K = KV.kapi, M = KQ.mag, { L } = U, X = KQ.ses = { S: null, room: null, err: '', busy: 0, looks: {}, own: 0 }, subs = new Set(), rsubs = new Set();
+  const KQ = globalThis.KQ, KV = globalThis.KV, KR = globalThis.CappyRoom, E = KQ.silnik, P = KQ.pyt, T = KQ.tryby, U = KV.ui, K = KV.kapi, M = KQ.mag, { L } = U, X = KQ.ses = { S: null, room: null, err: '', busy: 0, looks: {}, own: 0 }, subs = new Set(), rsubs = new Set();
   X.on = f => { subs.add(f); return () => subs.delete(f); }; X.onReact = f => { rsubs.add(f); return () => rsubs.delete(f); }; const t0 = Date.now(), p0 = performance.now(); X.now = () => Math.round(t0 + performance.now() - p0);
   const tk = (S, now) => X.slave ? (X.slave.tell(), false) : E.tick(S, now); /* w apelu fazy zmienia tylko pokój główny */
   const emit = () => subs.forEach(f => f(X.S)); let saveK = '';

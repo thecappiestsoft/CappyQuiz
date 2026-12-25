@@ -137,7 +137,7 @@
     switch (q.type) { case 'single': case 'poll': return o(a); case 'multi': return a.map(o).join(' + '); case 'tf': return a === 0 ? (lang === 'en' ? 'true' : 'prawda') : lang === 'en' ? 'false' : 'fałsz'; case 'order': case 'rank': return a.map(i => t(q.items[m.o[i]])).join(' → '); case 'match': return a.map((x, i) => t(q.pairs[i][0]) + ' – ' + (x < 0 ? '?' : t(q.pairs[m.o[x]][1]))).join('; '); case 'group': { const f = flat(q); return q.groups.map((g, gi) => t(g.name) + ': ' + a.map((x, i) => x === gi ? t(f[m.o[i]][0]) : '').filter(Boolean).join(', ')).join('; '); } case 'number': case 'slider': return String(a) + (q.unit ? ' ' + q.unit : ''); case 'gaps': return a.join(' / '); case 'spot': return Math.round(a[0] * 100) + '%, ' + Math.round(a[1] * 100) + '%'; } return String(a);
   };
 
-  /* ---- zapis tekstowy, zgodny z KapiVerSus ---- */
+  /* ---- zapis tekstowy, zgodny z CappyVerSus ---- */
   const KIND = { '': 'single', P: 'tf', F: 'tf', L: 'gaps', D: 'match', K: 'order', N: 'number', T: 'slider', H: 'spot', G: 'group', X: 'text', Z: 'formula', A: 'poll', R: 'rank', C: 'cloud' };
   P.parse = text => {
     const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/), list = [], errors = []; let q = null, cat = '', src = '', at = 0; const err = (line, msg) => errors.push({ line, msg });
@@ -159,7 +159,7 @@
       else if (l.startsWith('> ')) q.why = l.slice(2); else if (/^\* (czas|time) /.test(l)) q.time = num(l.split(' ')[2]); else if (/^\* (punkty|points) /.test(l)) q.points = num(l.split(' ')[2]); else if (/^\* (literówki|typos)/.test(l)) q.typos = 1; else if (/^\* (blisko|near)/.test(l)) q.near = 1; else if (/^\* (bank)/.test(l)) q.bank = 1;
       else if (/^t [-\d.,]+ [-\d.,]+/.test(l)) { const x = l.split(/\s+/); q.min = x[1]; q.max = x[2]; if (x[3]) q.step = x[3]; } else if (/^o [\d.,]+ [\d.,]+/.test(l)) { const x = l.split(/\s+/); q.zones.push({ x: x[1], y: x[2], r: x[3] }); }
       else if (/^%(img|audio|video|tex|app) /.test(l)) { const k = l.match(/^%(\w+) /)[1], [a, b] = l.slice(k.length + 2).split(k === 'tex' ? '\u0000' : ' | '); q[k] = a.trim(); if (b && k === 'img') q.alt = b.trim(); }
-      else if (/^[%^&]/.test(l)) { /* sprawdziany i rysunki KapiVerSus: pomijane */ } else err(n, 'Nie rozumiem tego wiersza.|This line is not understood.');
+      else if (/^[%^&]/.test(l)) { /* sprawdziany i rysunki CappyVerSus: pomijane */ } else err(n, 'Nie rozumiem tego wiersza.|This line is not understood.');
     }
     end(); return { list, errors };
   };

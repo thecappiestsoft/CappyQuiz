@@ -1,8 +1,8 @@
-# KapiQuiz
+# CappyQuiz
 
 Bezpłatne quizy na żywo dla klasy, z kapibarami. Prowadzący pokazuje grę na rzutniku, a uczniowie odpowiadają na telefonach. Bez kont, bez reklam i bez śledzenia.
 
-**Gra:** https://app.cappysoft.pl/KapiQuiz/ · **Dla graczy:** https://app.cappysoft.pl/KapiQuiz/gracz/
+**Gra:** https://app.cappysoft.pl/CappyQuiz/ · **Dla graczy:** https://app.cappysoft.pl/CappyQuiz/gracz/
 
 ## Co jest w środku
 
@@ -55,7 +55,7 @@ Quiz razem z odpowiedziami trafia na urządzenia wychowawców, ale nie na telefo
 3. 12
 ```
 
-`+` to dobra odpowiedź, `-` błędna, `>` wyjaśnienie, `=` kategoria. Po znaku `¦` można dodać wersję angielską. Pełny opis z wszystkimi rodzajami pytań jest w zakładce **Pomoc**. Wczytasz też pliki CSV i pytania z KapiVerSus.
+`+` to dobra odpowiedź, `-` błędna, `>` wyjaśnienie, `=` kategoria. Po znaku `¦` można dodać wersję angielską. Pełny opis z wszystkimi rodzajami pytań jest w zakładce **Pomoc**. Wczytasz też pliki CSV i pytania z CappyVerSus.
 
 ## Prywatność
 

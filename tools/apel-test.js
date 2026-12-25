@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Apel przez prawdziwe pokoje KapiRoom i lokalny przekaźnik. node tools/apel-test.js [klasy=20] [uczniów w klasie=30] [pytań=6] */
+/* Apel przez prawdziwe pokoje CappyRoom i lokalny przekaźnik. node tools/apel-test.js [klasy=20] [uczniów w klasie=30] [pytań=6] */
 'use strict';
 const path = require('path'); globalThis.KV = { G: {} }; require('../js/kapi.js'); require('../js/pytania.js'); require('../js/tryby.js'); require('../js/silnik.js'); require('../js/przyklady.js'); require('../js/apel.js'); const KR = require('../js/kapi-room.js'), { start } = require('./broker.js'), { apel: A, silnik: E, pyt: P } = KQ;
 const { fork } = require('child_process'), W = process.env.APEL ? JSON.parse(process.env.APEL) : null, [C, U, Q] = W ? W.a : [+process.argv[2] || 20, +process.argv[3] || 30, +process.argv[4] || 6], wait = ms => new Promise(r => setTimeout(r, ms)), now = () => Date.now(); let bad = 0; const ok = (c, t) => { if (!c) { bad++; console.log('  BŁĄD ' + t); } };

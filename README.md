@@ -90,3 +90,7 @@ Quizzes and results stay in the host's browser. During a game, answers travel en
 ## Licencja / License
 
 [MIT](LICENSE). © 2026 [CappySoft.pl](https://cappysoft.pl/)
+
+## Dostępność
+
+Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).

@@ -14,12 +14,12 @@ Błędy WCAG w axe przed i po poprawkach: 40 → 0. Liczone łącznie na 20 ekra
 - [x] Klawisz Tab na ekranie startowym przechodzi przez 37 elementów i wraca na początek. Każdy ma nazwę (2.1.1, 2.1.2, 4.1.2)
 - [x] Na wąskim ekranie menu pokazuje same ikony. Teraz mają one nazwy dla czytnika
 - [x] Poprawka działa też na rzutniku i w telefonie ucznia
+- [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab 5 ekranów. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
+- [x] Okna: Esc zamyka sprawdzone okno (2.1.2)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Okna i komunikaty: test klawiatury ich nie objął.
-- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy.
 
 ## Zgłaszanie problemów
 

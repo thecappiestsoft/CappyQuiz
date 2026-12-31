@@ -87,6 +87,12 @@ Free live quizzes for the whole class, with capybaras. The host shows the game o
 
 Quizzes and results stay in the host's browser. During a game, answers travel encrypted through public relay servers that do not know the key.
 
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyQuiz/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
+
 ## Licencja / License
 
 [MIT](LICENSE). © 2026 [CappySoft.pl](https://cappysoft.pl/)

@@ -40,6 +40,17 @@ Quiz razem z odpowiedziami trafia na urządzenia wychowawców, ale nie na telefo
 
 Żeby na laptopie widzieć notatki i listę graczy, kliknij w czasie gry **Rzutnik** i przeciągnij nowe okno na drugi ekran.
 
+## Czas
+
+Przy wyborze trybu ustawiasz:
+
+- **Czas na czytanie** (domyślnie 10 s): najpierw widać samo pytanie, a odpowiedzi pojawiają się później. Może trwać 3–30 s, wcale albo do Twojego kliknięcia. Nie zabiera czasu na odpowiedź ani punktów za szybkość.
+- **Czas na odpowiedź**: taki jak w quizie albo 1,5, 2 lub 3 razy dłuższy.
+
+W czasie gry **Pokaż odpowiedzi** kończy czytanie, **+15 s** dodaje czas, a **Zakończ pytanie** nie czeka na resztę. Gdy odpowiedzą wszystkie podłączone osoby, pytanie kończy się samo. Dodatkowy czas dla jednej osoby jest w Panelu, przy jej pseudonimie.
+
+Apel całej szkoły ma stałe 4 s na czytanie.
+
 ## Format tekstowy pytań
 
 ```

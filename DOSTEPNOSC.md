@@ -16,6 +16,7 @@ Błędy WCAG w axe przed i po poprawkach: 40 → 0. Liczone łącznie na 20 ekra
 - [x] Poprawka działa też na rzutniku i w telefonie ucznia
 - [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab 5 ekranów. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
 - [x] Okna: Esc zamyka sprawdzone okno (2.1.2)
+- [x] Czas na czytanie i na odpowiedź można wydłużyć dla wszystkich, a na odpowiedź także dla jednej osoby; prowadzący ma „+15 s” i pauzę (2.2.1)
 
 ## Do zrobienia
 

@@ -50,7 +50,7 @@
   U.confetti = (n = 70) => { if (U.calm()) return; const b = h('div', { class: 'confetti', 'aria-hidden': 'true' }), T = ['🍊', '🍃', '⭐', '🍊', '✨']; for (let i = 0; i < n; i++) b.append(h('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 2.4).toFixed(2)}s;font-size:${(14 + Math.random() * 20).toFixed(0)}px` }, T[i % T.length])); D.body.append(b); setTimeout(() => b.remove(), 7000); };
   U.logo = () => { const [a, b, c] = KV.G.logo; return [a, h('b', {}, b), h('b', { class: 'sus' }, c)]; };
   U.sub = () => KV.G.sub ? h('small', { class: 'lsub' }, L(KV.G.sub)) : null;
-  U.foot = () => h('p', {}, L('Bezpłatna gra do nauki, licencja MIT. |A free learning game, MIT licence. '), KV.G.legal ? L(KV.G.legal) + ' ' : '', '© 2026 ', h('a', { href: 'https://cappysoft.pl', target: '_blank', rel: 'noopener' }, 'CappySoft.pl'));
+  U.foot = () => h('p', {}, L('Bezpłatna gra do nauki, licencja MIT. |A free learning game, MIT licence. '), KV.G.legal ? L(KV.G.legal) + ' ' : '', '© 2026 ', h('a', { href: 'https://cappysoft.pl', target: '_blank', rel: 'noopener' }, 'CappySoft.pl'), h('a', { class: 'cs-o', href: 'https://cappysoft.pl/2026/12/25/cappyquiz/', target: '_blank', rel: 'noopener' }, h('span', { lang: 'pl' }, 'O aplikacji na CappySoft.pl'), h('span', { lang: 'en' }, 'About this app on CappySoft.pl')));
 
   /* ---- dźwięk ---- krótkie sygnały liczone w przeglądarce, bez plików */
   let ac = null; const X = KV.sound = { on: true, vol: .5 };
